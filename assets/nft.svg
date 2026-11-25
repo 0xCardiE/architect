@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+<rect width="960" height="560" fill="#141310"/>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.2 L 8 5 L 0 8.8 z" fill="#7c766c"/>
+  </marker>
+</defs>
+<text x="28" y="36" fill="#e39a52" font-size="13" letter-spacing="1.4" font-family="system-ui,sans-serif">NFT CONTRACTS</text>
+<rect x="40" y="80" width="250" height="130" rx="12" fill="#241e18" stroke="#e39a52" stroke-width="1.5"/>
+<text x="56" y="108" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Token contracts</text>
+<text x="56" y="130" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">ERC-20 and ERC-721.</text>
+<text x="56" y="148" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Proxy and diamond</text>
+<text x="56" y="166" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">for upgrades.</text>
+<rect x="360" y="80" width="250" height="130" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<text x="376" y="108" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Media</text>
+<text x="376" y="130" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">IPFS or Arweave,</text>
+<text x="376" y="148" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">or on-chain with</text>
+<text x="376" y="166" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Nouns-style RLE.</text>
+<rect x="680" y="80" width="240" height="130" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<text x="696" y="108" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Markets</text>
+<text x="696" y="130" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Uniswap and clones.</text>
+<text x="696" y="148" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">OpenSea Seaport.</text>
+<text x="696" y="166" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Sudoswap.</text>
+<rect x="200" y="320" width="250" height="120" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<text x="216" y="348" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Oracles</text>
+<text x="216" y="370" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Chainlink VRF,</text>
+<text x="216" y="388" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Keepers, price feeds.</text>
+<rect x="520" y="320" width="250" height="120" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<text x="536" y="348" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Reads</text>
+<text x="536" y="370" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">GraphQL and</text>
+<text x="536" y="388" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">custom graphs.</text>
+<line x1="165" y1="210" x2="290" y2="320" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="485" y1="210" x2="620" y2="320" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="290" y1="145" x2="360" y2="145" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="610" y1="145" x2="680" y2="145" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+</svg>

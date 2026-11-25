@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Marko Blazekovic — architect</title>
+  <meta name="description" content="Architecture of the systems Marko Blazekovic has built: Swarm, Beeport, BeeWallet, 1337, Saber, Termal, NMT, Lelo, Foreo, and King Trivia." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23110f0c'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia' font-size='16' fill='%23e39a52'%3EA%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <p class="name">Marko Blazekovic</p>
+      <p class="role">Architect</p>
+      <nav class="index" aria-label="Systems">
+        <p class="group">Chain and products</p>
+        <a href="#swarm">Swarm contracts</a>
+        <a href="#beeport">Beeport</a>
+        <a href="#beewallet">BeeWallet</a>
+        <a href="#wallet1337">1337</a>
+        <a href="#saber">Saber</a>
+        <a href="#termal">Termal</a>
+        <a href="#nmt">NMT</a>
+        <a href="#nft">NFT contracts</a>
+        <a href="#netty">Netty</a>
+        <p class="group">Stores and Drupal</p>
+        <a href="#lelo">Lelo</a>
+        <a href="#foreo">Foreo</a>
+        <a href="#king">King Trivia</a>
+        <a href="#arabba">Arabba</a>
+      </nav>
+      <p class="contact">
+        <a href="mailto:marko@arabba.hr">marko@arabba.hr</a><br />
+        <a href="https://github.com/0xCardiE">github.com/0xCardiE</a>
+      </p>
+    </aside>
+
+    <main>
+      <article class="panel" id="swarm">
+        <figure class="stage">
+          <button type="button" data-lightbox aria-label="Enlarge diagram">
+            <img src="assets/swarm.svg" alt="Diagram of postage stamps, staking, the price oracle, and redistribution" />
+          </button>
+          <figcaption>Storage incentives</figcaption>
+        </figure>
+        <div class="copy">
+          <h1>Swarm contracts</h1>
+          <p class="lead">The storage incentive contracts. A node buys postage, stakes BZZ, and can be paid from batches that have expired, if it proves it is storing the neighbourhood’s chunks.</p>
+          <h2>What was made</h2>
+          <ul class="points">
+            <li>Postage stamp contract. Uploads need a batch. The batch is what pays the network for the chunks.</li>
+            <li>Staking registry. A storage node stakes BZZ. At this stage the stake is not withdrawable. A node must have staked at least two rounds before it can apply.</li>
+            <li>Redistribution. Commit, reveal, then claim. The winner is paid the value of batches that expired in that round.</li>
+            <li>Price oracle. The number of agreeing nodes in a neighbourhood moves the price of storage. The target used in the contracts is four nodes.</li>
+            <li>Releases of these contracts, plus unit tests, integration tests, and Echidna fuzz tests. TypeScript around deployment and testing.</li>
+          </ul>
+          <h2>How a round works</h2>
+          <ul class="points">
+            <li>A round anchor picks which neighbourhood may play. A node is in range when its overlay is close enough to that anchor.</li>
+            <li>The node hashes its reserve with the anchor as the key, then commits the hash together with a private nonce and its storage depth. The reserve itself stays hidden during commit.</li>
+            <li>In reveal, the node sends the pre-image. If it does not re-hash to the commit, the overlay is frozen.</li>
+            <li>A stake-weighted draw picks a truth teller. Nodes that revealed the same reserve and depth can be drawn as the beneficiary. The rest are frozen for longer.</li>
+            <li>The next anchor is published with the seed, so the next neighbourhood can start hashing before commit opens.</li>
+          </ul>
+          <h2>What this is not</h2>
+          <p>This is not the Bee node and not the website. Bee stores and serves chunks. These contracts decide who gets paid for doing that, and what a batch costs.</p>
+          <ul class="facts">
+            <li>Solidity</li><li>Postage</li><li>Staking</li><li>Redistribution</li><li>Echidna</li><li>TypeScript</li>
+          </ul>
+          <p class="links"><a href="https://www.ethswarm.org/">ethswarm.org</a></p>
+        </div>
+      </article>
+
+      <article class="panel" id="beeport">
+        <figure class="stage">
+          <button type="button" data-lightbox aria-label="Enlarge diagram">
+            <img src="assets/beeport.svg" alt="Diagram of the Beeport browser app, wallet, postage contract, and Bee node" />
+          </button>
+          <figcaption>Browser to a Bee node</figcaption>
+        </figure>
+        <div class="copy">
+          <h1>Beeport</h1>
+          <p class="lead">A website for buying Swarm storage and uploading files or a site, without running a node yourself. The app runs in the browser. There is no Beeport database.</p>
+          <h2>What was made</h2>
+          <ul class="points">
+            <li>A Next.js app. Wallet connect, a buy form, an upload list, a file list, and settings.</li>
+            <li>Buy storage from a chain the wallet already holds. Relay is the swap path onto BZZ. Gas on the destination chain is topped up only when it is short.</li>
+            <li>A postage batch is created for the upload. Chunks are BMT-hashed and postage-stamped in the browser, then POSTed to a Bee node.</li>
+            <li>Three ways to reach a node: the public Bee gateway, a local node, or a self-hosted remote node.</li>
+            <li>ENS can point a name at the Swarm hash. Upload history is kept in the browser.</li>
+          </ul>
+          <h2>How it is put together</h2>
+          <ul class="points">
+            <li>The page is a static Next.js export. It can itself be uploaded to Swarm and opened through a gateway.</li>
+            <li>The wallet signs the stamp purchase. The browser then talks to the Bee API for the upload. The Bee node is the only server in the path.</li>
+            <li>If the node is not on localhost, a small proxy can sit in front of it. In the repo that proxy is nginx plus an Express process that forwards Bee routes. It is not an application backend. It does not store files or accounts.</li>
+          </ul>
+          <h2>What this is not</h2>
+          <p>Beeport does not keep a copy of the files. Anyone with the hash can read them from Swarm, and they cannot be deleted. They disappear when the postage expires.</p>
+          <ul class="facts">
+            <li>Next.js</li><li>React</li><li>TypeScript</li><li>RainbowKit</li><li>viem</li><li>Relay</li>
+          </ul>
+          <p class="links"><a href="https://beeport.ethswarm.org/">beeport.ethswarm.org</a></p>
+        </div>
+      </article>
+
+      <article class="panel" id="beewallet">
+        <figure class="stage">
+          <button type="button" data-lightbox aria-label="Enlarge diagram">
+            <img src="assets/beewallet.svg" alt="Diagram of the BeeWallet extension, Gnosis postage, and a Bee node" />
+          </button>
+          <figcaption>Extension, stamp, Bee node</figcaption>
+        </figure>
+        <div class="copy">
+          <h1>BeeWallet</h1>
+          <p class="lead">A Chrome extension that buys Swarm postage and uploads files. It is the same job as Beeport, in the extension instead of a site.</p>
+          <h2>What was made</h2>
+          <ul class="points">
+            <li>The extension UI is React on Vite. Chain calls go through viem.</li>
+            <li>Postage is bought on Gnosis. The stamp contract is the one from the Swarm incentive system.</li>
+            <li>Uploads go to a Bee API URL. The default in development is a local node on port 1633. The user can point it somewhere else in settings. The node has to allow the extension origin.</li>
+            <li>The screens are home, storage, upload, files, and activity.</li>
+          </ul>
+          <h2>How it is put together</h2>
+          <ul class="points">
+            <li>One package: the extension. There is no BeeWallet API and no account server.</li>
+            <li>The build output is an unpacked extension. Playwright covers the UI.</li>
+            <li>Keys and the Bee URL stay in the extension. The bytes go to whatever Bee node that URL names.</li>
+          </ul>
+          <h2>What this is not</h2>
+          <p>BeeWallet is not a general Ethereum wallet and not a hosted drive. It buys stamps and uploads.</p>
+          <ul class="facts">
+            <li>TypeScript</li><li>React</li><li>Vite</li><li>viem</li><li>Playwright</li>
+          </ul>
+          <p class="links">
+            <a href="https://chromewebstore.google.com/detail/beewallet/ijiliibiampbpaabdcdncfjpenepbiam">Chrome Web Store</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="panel" id="wallet1337">
+        <figure class="stage">
+          <button type="button" data-lightbox aria-label="Enlarge diagram">
+            <img src="assets/wallet1337.svg" alt="Diagram of a dapp request passing through 1337 before a signature" />
+          </button>
+          <figcaption>Request, then signature</figcaption>
+        </figure>
+        <div class="copy">
+          <h1>1337 Wallet</h1>
+          <p class="lead">An open-source EVM wallet for Chrome. The point of the architecture is that a signature happens after the request has been decoded and simulated on the machine.</p>
+          <h2>What was made</h2>
+          <ul class="points">
+            <li>A Chrome extension in TypeScript, React, and viem. It speaks the same request shape MetaMask dapps already use.</li>
+            <li>The confirm screen shows the selector, the decoded function and arguments, the raw calldata, contract and proxy information, gas, and a local eth_call. Solidity source is shown when it can be fetched.</li>
+            <li>Keys stay on the machine. Ledger and Trezor confirm on the device.</li>
+            <li>Each chain has its own RPC list. Doctor checks chain id, latency, and errors, and moves to another endpoint when one fails.</li>
+            <li>Swaps go through LI.FI. ENS is in the wallet. Multisend uses Disperse. History uses an explorer, with an API key the user supplies. Revoke covers ERC-20 allowances, NFT operators, and Permit2.</li>
+          </ul>
+          <h2>How it is put together</h2>
+          <ul class="points">
+            <li>The extension is the whole product. There is no 1337 server and no analytics.</li>
+            <li>Simulation is an eth_call from the extension to the RPC the user picked. It is not a private mempool and not a hosted simulator.</li>
+            <li>LavaMoat locks the build down so a dependency cannot quietly gain new capabilities.</li>
+            <li>The website is a separate Next.js app. It explains the wallet. It does not hold keys.</li>
+            <li>Tests are Vitest and Playwright.</li>
+          </ul>
+          <h2>What this is not</h2>
+          <p>1337 does not run an RPC, an indexer, or a swap router. Those are other people’s services, called from the extension.</p>
+          <ul class="facts">
+            <li>TypeScript</li><li>React</li><li>viem</li><li>Webpack</li><li>LavaMoat</li><li>Vitest</li><li>Playwright</li>
+          </ul>
+          <p class="links">
+            <a href="https://1337wallet.io/">1337wallet.io</a>
+            <a href="https://github.com/0xCardiE/1337-wallet">GitHub</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="panel" id="saber">
+        <figure class="stage">
+          <button type="button" data-lightbox aria-label="Enlarge diagram">
+            <img src="assets/saber.svg" alt="Diagram of the Saber side panel and the Solana services it calls" />
+          </button>
+          <figcaption>Local wallet, outside reads</figcaption>
+        </figure>
+        <div class="copy">
+          <h1>Saber</h1>
+          <p class="lead">A Solana wallet in the Chrome side panel. Keys are created and used on the computer. Saber has no server. Reads and swaps go to public APIs, and the signature stays local.</p>
+          <h2>What was made</h2>
+          <ul class="points">
+            <li>The UI is TypeScript, React, and Vite, on Solana Kit. The recovery phrase follows BIP-39.</li>
+            <li>Portfolio shows tokens, xStocks, Phoenix perps, NFTs, DeFi positions, and staking. Activity parses transaction logs into balance changes.</li>
+            <li>Swaps use Jupiter Swap API v2. Jupiter returns an unsigned transaction. Saber signs it locally and sends it back for execution.</li>
+            <li>Native staking delegates to a validator from Stakewiz, commission 10% or less. The stake account belongs to the wallet. Liquid staking is a Jupiter swap into JupSOL, JitoSOL, mSOL, or INF.</li>
+            <li>Perps use Phoenix on Solana. Collateral is USDC in a trader account. Each position is isolated margin.</li>
+          </ul>
+          <h2>How it is put together</h2>
+          <ul class="points">
+            <li>Token balances come from the Jupiter holdings API, because free RPCs refuse token queries from a browser. If Jupiter fails, Saber asks the RPC.</li>
+            <li>RPC rotation is a list. A failed endpoint is skipped and tried again later. PublicNode is the one that, as of November 2026, returns SOL balance, history, and accepts transactions from a browser without a key.</li>
+            <li>NFTs come from the RPC’s DAS API. If the RPC has no DAS, Saber uses the public Magic Eden API, which does not list compressed NFTs.</li>
+            <li>DeFi positions that are detected automatically are JLP, Jupiter Lend, Kamino Lend, and the Phoenix account.</li>
+          </ul>
+          <h2>What this is not</h2>
+          <p>There is no Saber indexer and no Saber API. If Jupiter, Phoenix, Stakewiz, or the RPC is down, that part of the wallet is down.</p>
+          <ul class="facts">
+            <li>TypeScript</li><li>React</li><li>Vite</li><li>Solana Kit</li><li>Jupiter</li><li>Phoenix</li>
+          </ul>
+          <p class="links">
+            <a href="https://0xcardie.github.io/saberwallet/">Website</a>
+            <a href="https://chromewebstore.google.com/detail/saber-wallet/phkifihgcjljipgfkjnjhlndjgdkkpgc">Chrome Web Store</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="panel" id="termal">
+        <figure class="stage">
+          <button type="button" data-lightbox aria-label="Enlarge diagram">
+            <img src="assets/termal.svg" alt="Diagram of the Termal phone connecting by SSH to tmux on your computer" />
+          </button>
+          <figcaption>Phone, SSH, your machine</figcaption>
+        </figure>
+        <div class="copy">
+          <h1>Termal</h1>
+          <p class="lead">An iPhone and Android app that attaches to a tmux session on a computer you already own. The agent never moves to a Termal server, because there isn’t one.</p>
+          <h2>What was made</h2>
+          <ul class="points">
+            <li>A Flutter app. SSH through dartssh2, the terminal through xterm, navigation through go_router, state through Riverpod.</li>
+            <li>The home screen is the tmux session list: create, attach, preview, kill. Status on a card is read from tmux. It is an estimate, not a second agent.</li>
+            <li>A command, a screenshot, or a file goes over SSH or SFTP to the host. The session stays alive in tmux after the phone disconnects.</li>
+            <li>Easy Pair: the phone generates a key. termal.dev/pair.sh is a one-shot script that writes only the public half into authorized_keys. The listener exits after a pair or after three minutes.</li>
+            <li>A one-time Pro purchase unlocks voice (review before send), custom prompts, and extra terminal palettes. The free app already has hosts, tmux, and upload.</li>
+          </ul>
+          <h2>How it is put together</h2>
+          <ul class="points">
+            <li>Three ways to add a host, and none of them call a Termal account service: scan the pair QR, paste user@host, or type the host and key by hand.</li>
+            <li>Host-key verification and a biometric lock sit on the phone. The website is a Vite and React explanation plus the pair script. It does not store sessions.</li>
+            <li>Cursor, Codex, Claude Code, or any other program works if it is already running in tmux. Termal does not host a model.</li>
+          </ul>
+          <h2>What this is not</h2>
+          <p>Termal is not a hosted coding agent and not a general SSH client. The computer is the system of record.</p>
+          <ul class="facts">
+            <li>Flutter</li><li>Dart</li><li>dartssh2</li><li>xterm</li><li>Riverpod</li><li>React</li><li>Vite</li>
+          </ul>
+          <p class="links">
+            <a href="https://termal.dev/">termal.dev</a>
+            <a href="https://termal.dev/pair">Pair</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="panel" id="nmt">
+        <figure class="stage">
+          <button type="button" data-lightbox aria-label="Enlarge diagram">
+            <img src="assets/nmt.svg" alt="Diagram of a Gnosis Safe with Relay and AAVE modules" />
+          </button>
+          <figcaption>Safe, modules, sponsored gas</figcaption>
+        </figure>
+        <div class="copy">
+          <h1>NMT</h1>
+          <p class="lead">Smart accounts for an AI agent that can hold crypto. The account is a Gnosis Safe. Modules do the DeFi calls. Gas can be sponsored, so the agent does not need ETH in the Safe for every action.</p>
+          <h2>What was made</h2>
+          <ul class="points">
+            <li>Account abstraction with ERC-4337, and EIP-7702. Custom Gnosis Safe contracts. Biconomy and Dynamic are part of the wallet path.</li>
+            <li>A React app that deploys a 1/1 Safe through ERC-4337 and keeps the Safe configuration in browser storage.</li>
+            <li>A Relay module. A delegate can approve and swap through Relay with an EIP-712 signature. Nonces stop a replay. Approve and swap can be one transaction.</li>
+            <li>An AAVE module. Supply, withdraw, borrow, and repay on AAVE V3, including native ETH through the wrapped-token gateway. Delegates get explicit permissions.</li>
+            <li>Gelato sponsors the gas.</li>
+          </ul>
+          <h2>How it is put together</h2>
+          <ul class="points">
+            <li>The Safe is the account. Modules are separate contracts the Safe trusts. The app does not custody the position.</li>
+            <li>Off-chain authorization is an EIP-712 signature over the intended call, checked in the module. The chain still executes the swap or the AAVE call.</li>
+            <li>The AAVE module in that repo is deployed on Base. The app lists many EVM chains for funding and swaps.</li>
+          </ul>
+          <h2>What this is not</h2>
+          <p>NMT is not a hosted trading wallet. The Safe and the modules are the system. The React app is how you deploy and drive them.</p>
+          <ul class="facts">
+            <li>Solidity</li><li>ERC-4337</li><li>EIP-7702</li><li>Safe</li><li>EIP-712</li><li>AAVE</li><li>Gelato</li>
+          </ul>
+          <p class="links"><a href="https://newmarkettrading.com/">newmarkettrading.com</a></p>
+        </div>
+      </article>
+
+      <article class="panel" id="nft">
+        <figure class="stage">
+          <button type="button" data-lightbox aria-label="Enlarge diagram">
+            <img src="assets/nft.svg" alt="Diagram of upgradeable token contracts, media storage, markets, and reads" />
+          </button>
+          <figcaption>Tokens, media, markets</figcaption>
+        </figure>
+        <div class="copy">
+          <h1>NFT contracts</h1>
+          <p class="lead">Token contracts and the paths around them: where the media lives, where it trades, and how the chain is read.</p>
+          <h2>What was made</h2>
+          <ul class="points">
+            <li>Custom ERC-20 and ERC-721 contracts. Upgrades go through proxies and the diamond pattern, so the address can stay while the logic changes.</li>
+            <li>Media either off chain, on IPFS or Arweave, or on chain with Nouns-style RLE encoding.</li>
+            <li>Market integrations: Uniswap and its clones through ethers.js and the V2 and V3 SDKs, including arbitrage bots. OpenSea Seaport and Sudoswap contracts.</li>
+            <li>Chainlink VRF and Keepers, and price-feed oracles.</li>
+            <li>GraphQL over on-chain data, including custom subgraphs.</li>
+          </ul>
+          <h2>How it is put together</h2>
+          <p>The contract is the source of ownership. The media pointer is either a content hash on IPFS or Arweave, or bytes in the contract. Trading and randomness are other contracts the token calls or is called by. Indexing is a separate read model so the UI does not walk the chain for every query.</p>
+          <h2>What this is not</h2>
+          <p>There is no single NFT application server in this work. Each piece is a contract, a storage choice, or an indexer.</p>
+          <ul class="facts">
+            <li>Solidity</li><li>ERC-721</li><li>Diamond</li><li>IPFS</li><li>Chainlink</li><li>Uniswap</li><li>The Graph</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="panel" id="netty">
+        <figure class="stage">
+          <button type="button" data-lightbox aria-label="Enlarge diagram">
+            <img src="assets/netty.svg" alt="Diagram of music streams and point-of-sale data feeding one pipeline" />
+          </button>
+          <figcaption>Two feeds, one pipeline</figcaption>
+        </figure>
+        <div class="copy">
+          <h1>Netty</h1>
+          <p class="lead">A proof of concept for choosing in-venue music from what was played and what was sold. The work was the pipeline and the team around it, not a finished product in stores.</p>
+          <h2>What was made</h2>
+          <ul class="points">
+            <li>A Python and TensorFlow pipeline that joins streaming data with point-of-sale data.</li>
+            <li>The question the pipeline answers is whether the music in the room lines up with revenue.</li>
+            <li>Led the developers and analysts who produced the proof of concept.</li>
+          </ul>
+          <h2>How it is put together</h2>
+          <p>Two inputs. The stream says what was played. The till says what sold. The model sits on top of the join. There is no separate serving architecture to describe beyond that proof of concept.</p>
+          <h2>What this is not</h2>
+          <p>This was not a launched music product. It was the research pipeline.</p>
+          <ul class="facts">
+            <li>Python</li><li>TensorFlow</li><li>Streaming</li><li>Point of sale</li>
+          </ul>
+          <p class="links"><a href="https://nettyplay.com/">nettyplay.com</a></p>
+        </div>
+      </article>
+
+      <article class="panel" id="lelo">
+        <figure class="stage">
+          <button type="button" data-lightbox aria-label="Enlarge diagram">
+            <img src="assets/lelo.svg" alt="Diagram of a React storefront on Drupal, with order workers beside it" />
+          </button>
+          <figcaption>Storefront, API, orders</figcaption>
+        </figure>
+        <div class="copy">
+          <h1>Lelo</h1>
+          <p class="lead">The commerce system behind the store, about $60M a year online. Drupal stays the system of record. The storefront is a separate React app. Orders leave the request and finish in workers.</p>
+          <h2>What was made</h2>
+          <ul class="points">
+            <li>The move from Drupal 7 to Drupal 8/9, with the theme in Twig and SCSS.</li>
+            <li>An API-first Drupal. The React storefront reads JSON:API and GraphQL instead of rendering the catalog inside Drupal.</li>
+            <li>Ordering integrations on background workers and RabbitMQ, so the checkout request does not do the downstream work inline.</li>
+            <li>GitLab CI with reviews, load and stress tests, and New Relic and Datadog on the running system.</li>
+          </ul>
+          <h2>How it is put together</h2>
+          <ul class="points">
+            <li>Drupal, PHP, and Symfony own the catalog, the price, and the order. The React app owns the pages the customer clicks through.</li>
+            <li>Two read APIs on purpose. JSON:API is the resource shape Drupal already has. GraphQL is there when a page needs a joined query.</li>
+            <li>The queue is the boundary between “the customer paid” and “the warehouse, the mail, the rest of the integrations.”</li>
+          </ul>
+          <h2>What this is not</h2>
+          <p>The live site today is the store. The architecture above is the system that was put in place for it: decoupled front end, API-first Drupal, and workers for orders.</p>
+          <ul class="facts">
+            <li>PHP</li><li>Drupal</li><li>Symfony</li><li>React</li><li>JSON:API</li><li>GraphQL</li><li>RabbitMQ</li>
+          </ul>
+          <p class="links"><a href="https://www.lelo.com/">lelo.com</a></p>
+        </div>
+      </article>
+
+      <article class="panel" id="foreo">
+        <figure class="stage">
+          <button type="button" data-lightbox aria-label="Enlarge diagram">
+            <img src="assets/foreo.svg" alt="Diagram of the Foreo store, payment adapters, cache, and internal tools" />
+          </button>
+          <figcaption>Store, payments, cache</figcaption>
+        </figure>
+        <div class="copy">
+          <h1>Foreo</h1>
+          <p class="lead">A multi-language, multi-currency store, about $100M a year online. One Drupal and Symfony application, with payments, cache, and internal tools around it.</p>
+          <h2>What was made</h2>
+          <ul class="points">
+            <li>The storefront theme in HTML, CSS, SCSS, and JavaScript, on Drupal, PHP, and Symfony.</li>
+            <li>Payment integrations: PayPal, Stripe, Alipay, iDEAL, Sofort, and Sezzle, plus Mailchimp and Mandrill for mail.</li>
+            <li>Cache in front of and beside the app: a CDN, Redis, and Memcached.</li>
+            <li>Performance work with New Relic and XHProf.</li>
+            <li>Internal fraud prevention and customer-care systems.</li>
+          </ul>
+          <h2>How it is put together</h2>
+          <p>The shop is one application that has to price a product in the visitor’s currency and language. Payment providers sit behind that application rather than inside the theme. The CDN and the two caches take the repeated reads off PHP. Fraud and customer care are separate internal tools, not pages on the shop.</p>
+          <h2>What this is not</h2>
+          <p>This was not a decoupled React storefront. That split came later, on Lelo. Foreo is the monolith plus the payment and cache edges.</p>
+          <ul class="facts">
+            <li>PHP</li><li>Drupal</li><li>Symfony</li><li>Redis</li><li>Memcached</li><li>Stripe</li><li>PayPal</li>
+          </ul>
+          <p class="links"><a href="https://www.foreo.com/">foreo.com</a></p>
+        </div>
+      </article>
+
+      <article class="panel" id="king">
+        <figure class="stage">
+          <button type="button" data-lightbox aria-label="Enlarge diagram">
+            <img src="assets/king.svg" alt="Diagram of the King Trivia site and player app on a Drupal core" />
+          </button>
+          <figcaption>Drupal under the games</figcaption>
+        </figure>
+        <div class="copy">
+          <h1>King Trivia</h1>
+          <p class="lead">A Drupal product for live trivia. The site is how players and venues find a game. Custom modules, payments, and MySQL are the system under it.</p>
+          <h2>What was made</h2>
+          <ul class="points">
+            <li>A SaaS-shaped Drupal product, not a one-off brochure site.</li>
+            <li>Custom modules, integrations, and payments.</li>
+            <li>The theme in SCSS and HTML. Content and accounts in MySQL.</li>
+          </ul>
+          <h2>How it is put together</h2>
+          <p>Drupal is the application. Modules hold the game, the venue, and the payment rules. The public site and the player app, where you join a live game with a code, are the two clients of that product. The player app’s current internals are not something this page invents.</p>
+          <h2>What this is not</h2>
+          <p>King Trivia is not a static marketing site with a form. The modules and the payments are the product.</p>
+          <ul class="facts">
+            <li>Drupal</li><li>PHP</li><li>MySQL</li><li>SCSS</li><li>HTML</li>
+          </ul>
+          <p class="links">
+            <a href="https://kingtrivia.com/">kingtrivia.com</a>
+            <a href="https://play.kingtrivia.com/">Play</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="panel" id="arabba">
+        <figure class="stage">
+          <button type="button" data-lightbox aria-label="Enlarge diagram">
+            <img src="assets/arabba.svg" alt="Diagram of several kinds of sites on one Drupal and MySQL stack" />
+          </button>
+          <figcaption>One stack, many sites</figcaption>
+        </figure>
+        <div class="copy">
+          <h1>Arabba</h1>
+          <p class="lead">Agency delivery on one shape: Drupal, a theme, and MySQL. The sites differ. The stack does not.</p>
+          <h2>What was made</h2>
+          <ul class="points">
+            <li>Portals, classifieds, booking, shopping centers, and sites for NGOs.</li>
+            <li>Themes in CSS and HTML on Drupal.</li>
+          </ul>
+          <h2>How it is put together</h2>
+          <p>Each site is a Drupal build. Content types and modules change with the job. The database is MySQL. There is no separate service layer in this body of work to describe beyond that.</p>
+          <h2>What this is not</h2>
+          <p>These were not a single product. They were repeated deliveries on the same architecture.</p>
+          <ul class="facts">
+            <li>Drupal</li><li>PHP</li><li>MySQL</li><li>CSS</li><li>HTML</li>
+          </ul>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <dialog id="lightbox">
+    <img alt="" />
+    <form method="dialog"><button type="submit">Close</button></form>
+  </dialog>
+  <script src="main.js"></script>
+</body>
+</html>

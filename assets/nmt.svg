@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+<rect width="960" height="560" fill="#141310"/>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.2 L 8 5 L 0 8.8 z" fill="#7c766c"/>
+  </marker>
+</defs>
+<text x="28" y="36" fill="#e39a52" font-size="13" letter-spacing="1.4" font-family="system-ui,sans-serif">NMT SMART WALLETS</text>
+<rect x="40" y="180" width="230" height="120" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<text x="56" y="208" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">React app</text>
+<text x="56" y="230" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Session stays</text>
+<text x="56" y="248" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">in the browser.</text>
+<rect x="340" y="70" width="280" height="130" rx="12" fill="#241e18" stroke="#e39a52" stroke-width="1.5"/>
+<text x="356" y="98" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Gnosis Safe</text>
+<text x="356" y="120" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Deployed as a 1/1 account</text>
+<text x="356" y="138" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">through ERC-4337.</text>
+<text x="356" y="156" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">EIP-7702 is part of the work.</text>
+<rect x="700" y="70" width="220" height="110" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<text x="716" y="98" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Gelato</text>
+<text x="716" y="120" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Sponsors gas.</text>
+<rect x="340" y="280" width="250" height="120" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<text x="356" y="308" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Relay module</text>
+<text x="356" y="330" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">EIP-712 approvals</text>
+<text x="356" y="348" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">and Relay swaps.</text>
+<rect x="640" y="280" width="270" height="120" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<text x="656" y="308" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">AAVE module</text>
+<text x="656" y="330" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Supply, borrow, repay.</text>
+<text x="656" y="348" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Delegates with permissions.</text>
+<line x1="270" y1="230" x2="400" y2="200" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="620" y1="120" x2="700" y2="120" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="480" y1="200" x2="450" y2="280" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="540" y1="200" x2="700" y2="280" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+</svg>

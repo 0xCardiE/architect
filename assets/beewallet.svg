@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+<rect width="960" height="560" fill="#141310"/>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.2 L 8 5 L 0 8.8 z" fill="#7c766c"/>
+  </marker>
+</defs>
+<text x="28" y="36" fill="#e39a52" font-size="13" letter-spacing="1.4" font-family="system-ui,sans-serif">BEEWALLET</text>
+<rect x="40" y="160" width="280" height="160" rx="12" fill="#241e18" stroke="#e39a52" stroke-width="1.5"/>
+<text x="56" y="188" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Chrome extension</text>
+<text x="56" y="210" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">React, Vite, viem.</text>
+<text x="56" y="228" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Keys and settings stay</text>
+<text x="56" y="246" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">in the extension.</text>
+<rect x="430" y="80" width="240" height="100" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<text x="446" y="108" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Gnosis chain</text>
+<text x="446" y="130" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Postage stamp contract.</text>
+<text x="446" y="148" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Pay for a batch.</text>
+<rect x="430" y="250" width="240" height="110" rx="12" fill="#241e18" stroke="#e39a52" stroke-width="1.5"/>
+<text x="446" y="278" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Bee API</text>
+<text x="446" y="300" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Default is a Bee URL</text>
+<text x="446" y="318" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">the user can change.</text>
+<rect x="740" y="250" width="180" height="110" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<text x="756" y="278" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Swarm</text>
+<text x="756" y="300" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Uploaded bytes.</text>
+<text x="756" y="318" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">No BeeWallet server.</text>
+<line x1="320" y1="200" x2="430" y2="140" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="375.0" y="164.0" fill="#7c766c" font-size="11" text-anchor="middle" font-family="system-ui,sans-serif">buy</text>
+<line x1="320" y1="250" x2="430" y2="300" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="375.0" y="269.0" fill="#7c766c" font-size="11" text-anchor="middle" font-family="system-ui,sans-serif">upload</text>
+<line x1="670" y1="305" x2="740" y2="305" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+<rect width="960" height="560" fill="#141310"/>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.2 L 8 5 L 0 8.8 z" fill="#7c766c"/>
+  </marker>
+</defs>
+<text x="28" y="36" fill="#e39a52" font-size="13" letter-spacing="1.4" font-family="system-ui,sans-serif">SWARM STORAGE INCENTIVES</text>
+<rect x="40" y="70" width="250" height="110" rx="12" fill="#241e18" stroke="#e39a52" stroke-width="1.5"/>
+<text x="56" y="98" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Postage stamp</text>
+<text x="56" y="120" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Buy a batch of stamps.</text>
+<text x="56" y="138" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Attach stamps to chunks.</text>
+<rect x="355" y="70" width="250" height="110" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<text x="371" y="98" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Staking</text>
+<text x="371" y="120" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">A node stakes BZZ.</text>
+<text x="371" y="138" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Stake is not withdrawable.</text>
+<rect x="670" y="70" width="250" height="110" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<text x="686" y="98" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Price oracle</text>
+<text x="686" y="120" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Price moves with how many</text>
+<text x="686" y="138" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">nodes agree in a neighbourhood.</text>
+<rect x="200" y="280" width="560" height="150" rx="12" fill="#241e18" stroke="#e39a52" stroke-width="1.5"/>
+<text x="216" y="308" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Redistribution</text>
+<text x="216" y="330" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Commit a hash, then reveal the reserve commitment.</text>
+<text x="216" y="348" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">A stake-weighted truth teller is picked.</text>
+<text x="216" y="366" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Nodes that agree can win expired batch value.</text>
+<text x="216" y="384" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">A mismatch freezes the overlay.</text>
+<line x1="165" y1="180" x2="360" y2="280" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="480" y1="180" x2="480" y2="280" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="795" y1="180" x2="600" y2="280" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+</svg>

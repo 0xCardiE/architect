@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+<rect width="960" height="560" fill="#141310"/>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.2 L 8 5 L 0 8.8 z" fill="#7c766c"/>
+  </marker>
+</defs>
+<text x="28" y="36" fill="#e39a52" font-size="13" letter-spacing="1.4" font-family="system-ui,sans-serif">BEEPORT</text>
+<rect x="40" y="90" width="280" height="150" rx="12" fill="#241e18" stroke="#e39a52" stroke-width="1.5"/>
+<text x="56" y="118" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Browser</text>
+<text x="56" y="140" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Next.js app.</text>
+<text x="56" y="158" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Wallet connect.</text>
+<text x="56" y="176" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Hash and stamp chunks here.</text>
+<text x="56" y="194" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">No Beeport database.</text>
+<rect x="420" y="70" width="240" height="90" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<text x="436" y="98" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Wallet</text>
+<text x="436" y="120" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Pays for the stamp.</text>
+<rect x="700" y="70" width="220" height="90" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<text x="716" y="98" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Postage contract</text>
+<text x="716" y="120" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Batch lives on chain.</text>
+<rect x="420" y="210" width="240" height="100" rx="12" fill="#241e18" stroke="#e39a52" stroke-width="1.5"/>
+<text x="436" y="238" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Bee node</text>
+<text x="436" y="260" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Default gateway, a local</text>
+<text x="436" y="278" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">node, or your own host.</text>
+<rect x="700" y="210" width="220" height="100" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<text x="716" y="238" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Swarm</text>
+<text x="716" y="260" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Chunks are public</text>
+<text x="716" y="278" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">to anyone with the hash.</text>
+<rect x="420" y="380" width="500" height="100" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<text x="436" y="408" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Optional proxy</text>
+<text x="436" y="430" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Nginx in front of a Bee node</text>
+<text x="436" y="448" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">when the node is not on localhost.</text>
+<line x1="320" y1="130" x2="420" y2="115" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="660" y1="115" x2="700" y2="115" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="320" y1="180" x2="420" y2="250" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="660" y1="260" x2="700" y2="260" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="540" y1="310" x2="540" y2="380" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+</svg>

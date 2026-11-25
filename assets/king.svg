@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+<rect width="960" height="560" fill="#141310"/>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.2 L 8 5 L 0 8.8 z" fill="#7c766c"/>
+  </marker>
+</defs>
+<text x="28" y="36" fill="#e39a52" font-size="13" letter-spacing="1.4" font-family="system-ui,sans-serif">KING TRIVIA</text>
+<rect x="40" y="160" width="250" height="140" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<text x="56" y="188" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Public site</text>
+<text x="56" y="210" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Find a game.</text>
+<text x="56" y="228" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Formats, venues,</text>
+<text x="56" y="246" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">quizmasters.</text>
+<rect x="360" y="140" width="280" height="180" rx="12" fill="#241e18" stroke="#e39a52" stroke-width="1.5"/>
+<text x="376" y="168" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Drupal</text>
+<text x="376" y="190" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Custom modules.</text>
+<text x="376" y="208" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">MySQL.</text>
+<text x="376" y="226" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Theme in SCSS and HTML.</text>
+<text x="376" y="244" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Payments.</text>
+<rect x="700" y="160" width="220" height="140" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<text x="716" y="188" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Player app</text>
+<text x="716" y="210" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Join a live game</text>
+<text x="716" y="228" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">with a code.</text>
+<line x1="290" y1="230" x2="360" y2="230" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="640" y1="230" x2="700" y2="230" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+</svg>

@@ -1,0 +1,263 @@
+:root {
+  --bg: #0e0d0b;
+  --line: rgba(243, 238, 228, 0.14);
+  --text: #f3eee4;
+  --muted: #b1aa9e;
+  --faint: #7c766c;
+  --accent: #e39a52;
+  --sans: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  --rail: 248px;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; height: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--accent); }
+
+button { font: inherit; color: inherit; }
+
+.app {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+aside {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  padding: 28px 18px 20px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  background: #100e0c;
+}
+
+.name {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.role {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.index {
+  display: flex;
+  flex-direction: column;
+  margin-top: 22px;
+  gap: 2px;
+}
+
+.group {
+  margin: 16px 0 6px;
+  color: var(--faint);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.index a {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.index a:hover { background: rgba(255, 255, 255, 0.04); }
+
+.index a[aria-current="page"] { background: rgba(227, 154, 82, 0.14); }
+
+.contact {
+  margin-top: auto;
+  padding-top: 16px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.contact a { color: var(--text); }
+
+main {
+  padding: 32px 40px 64px;
+  min-width: 0;
+}
+
+.panel { display: none; }
+
+.panel:target,
+body:not(:has(.panel:target)) #swarm {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(320px, 1.08fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.stage {
+  margin: 0;
+  background: #090908;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.stage button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #090908;
+  cursor: zoom-in;
+}
+
+.stage img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: #141310;
+}
+
+.stage figcaption {
+  padding: 8px 12px 10px;
+  color: var(--faint);
+  font-size: 0.8rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.lead {
+  margin: 12px 0 0;
+  color: var(--text);
+}
+
+.copy h2 {
+  margin: 22px 0 8px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.copy p { color: var(--muted); }
+
+.points {
+  margin: 0;
+  padding-left: 1.15rem;
+  color: var(--muted);
+}
+
+.points li { margin: 6px 0; }
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.facts li {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 9px;
+  color: var(--text);
+  font-size: 0.82rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 16px;
+}
+
+.links a { text-underline-offset: 3px; }
+
+#lightbox {
+  width: fit-content;
+  max-width: min(1100px, calc(100vw - 32px));
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #0a0908;
+  color: var(--text);
+}
+
+#lightbox::backdrop { background: rgba(0, 0, 0, 0.78); }
+
+#lightbox img {
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 110px);
+  object-fit: contain;
+  background: #141310;
+  border-radius: 8px;
+}
+
+#lightbox button {
+  margin-top: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr; }
+
+  aside {
+    position: static;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .index {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+
+  .group { width: 100%; }
+
+  .contact { margin-top: 16px; }
+
+  main { padding: 20px 16px 40px; }
+
+  .panel:target,
+  body:not(:has(.panel:target)) #swarm {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}

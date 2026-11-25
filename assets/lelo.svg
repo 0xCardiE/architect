@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+<rect width="960" height="560" fill="#141310"/>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.2 L 8 5 L 0 8.8 z" fill="#7c766c"/>
+  </marker>
+</defs>
+<text x="28" y="36" fill="#e39a52" font-size="13" letter-spacing="1.4" font-family="system-ui,sans-serif">LELO STORE</text>
+<rect x="40" y="90" width="250" height="130" rx="12" fill="#241e18" stroke="#e39a52" stroke-width="1.5"/>
+<text x="56" y="118" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">React storefront</text>
+<text x="56" y="140" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Decoupled from Drupal.</text>
+<text x="56" y="158" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Catalog, product, cart.</text>
+<rect x="380" y="70" width="250" height="110" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<text x="396" y="98" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">JSON:API</text>
+<text x="396" y="120" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Drupal as the API.</text>
+<rect x="680" y="70" width="240" height="110" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<text x="696" y="98" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">GraphQL</text>
+<text x="696" y="120" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Same content,</text>
+<text x="696" y="138" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">another read path.</text>
+<rect x="380" y="240" width="540" height="120" rx="12" fill="#241e18" stroke="#e39a52" stroke-width="1.5"/>
+<text x="396" y="268" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Drupal 8/9</text>
+<text x="396" y="290" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Migrated from Drupal 7.</text>
+<text x="396" y="308" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Twig and SCSS theme.</text>
+<text x="396" y="326" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">PHP and Symfony.</text>
+<rect x="40" y="400" width="300" height="110" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<text x="56" y="428" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Orders</text>
+<text x="56" y="450" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Background workers</text>
+<text x="56" y="468" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">on RabbitMQ.</text>
+<rect x="400" y="400" width="520" height="110" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<text x="416" y="428" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Delivery</text>
+<text x="416" y="450" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">GitLab CI, reviews,</text>
+<text x="416" y="468" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">New Relic and Datadog.</text>
+<line x1="290" y1="150" x2="380" y2="120" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="290" y1="170" x2="680" y2="130" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="505" y1="180" x2="560" y2="240" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="800" y1="180" x2="720" y2="240" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="500" y1="360" x2="200" y2="400" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+<rect width="960" height="560" fill="#141310"/>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.2 L 8 5 L 0 8.8 z" fill="#7c766c"/>
+  </marker>
+</defs>
+<text x="28" y="36" fill="#e39a52" font-size="13" letter-spacing="1.4" font-family="system-ui,sans-serif">1337 WALLET</text>
+<rect x="40" y="80" width="200" height="90" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<text x="56" y="108" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Dapp</text>
+<text x="56" y="130" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Sends a request.</text>
+<rect x="300" y="60" width="360" height="170" rx="12" fill="#241e18" stroke="#e39a52" stroke-width="1.5"/>
+<text x="316" y="88" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Extension</text>
+<text x="316" y="110" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Decode the call.</text>
+<text x="316" y="128" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Local eth_call.</text>
+<text x="316" y="146" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Proxy check, gas, source.</text>
+<text x="316" y="164" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Then the user signs.</text>
+<rect x="720" y="80" width="200" height="90" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<text x="736" y="108" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Keys</text>
+<text x="736" y="130" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">On this machine.</text>
+<text x="736" y="148" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Ledger or Trezor.</text>
+<rect x="40" y="320" width="250" height="120" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<text x="56" y="348" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">RPC list</text>
+<text x="56" y="370" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Per chain.</text>
+<text x="56" y="388" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Doctor checks chain id,</text>
+<text x="56" y="406" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">latency, and errors.</text>
+<rect x="355" y="320" width="250" height="120" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<text x="371" y="348" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Outside services</text>
+<text x="371" y="370" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">LI.FI swaps.</text>
+<text x="371" y="388" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">ENS. Disperse.</text>
+<text x="371" y="406" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Explorer, with your key.</text>
+<rect x="670" y="320" width="250" height="120" rx="12" fill="#241e18" stroke="#e39a52" stroke-width="1.5"/>
+<text x="686" y="348" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">No 1337 server</text>
+<text x="686" y="370" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">No analytics.</text>
+<text x="686" y="388" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">LavaMoat on the build.</text>
+<line x1="240" y1="125" x2="300" y2="140" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="660" y1="125" x2="720" y2="125" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="480" y1="230" x2="165" y2="320" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="480" y1="230" x2="480" y2="320" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+</svg>
