@@ -6,21 +6,26 @@
   </marker>
 </defs>
 <text x="28" y="36" fill="#e39a52" font-size="13" letter-spacing="1.4" font-family="system-ui,sans-serif">ARABBA</text>
-<rect x="40" y="160" width="250" height="160" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<rect x="36" y="160" width="200" height="160" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
 <text x="56" y="188" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Sites</text>
 <text x="56" y="210" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Portals.</text>
 <text x="56" y="228" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Classifieds.</text>
 <text x="56" y="246" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Booking.</text>
 <text x="56" y="264" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Shopping centers, NGOs.</text>
-<rect x="400" y="160" width="280" height="160" rx="12" fill="#241e18" stroke="#e39a52" stroke-width="1.5"/>
-<text x="416" y="188" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Drupal</text>
-<text x="416" y="210" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">One CMS shape</text>
-<text x="416" y="228" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">for many sites.</text>
-<text x="416" y="246" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">CSS and HTML theme.</text>
-<rect x="740" y="180" width="180" height="120" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
-<text x="756" y="208" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">MySQL</text>
-<text x="756" y="230" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Content and</text>
-<text x="756" y="248" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">accounts.</text>
-<line x1="290" y1="240" x2="400" y2="240" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
-<line x1="680" y1="240" x2="740" y2="240" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="270" y="160" width="180" height="160" rx="12" fill="#241e18" stroke="#e39a52" stroke-width="1.5"/>
+<text x="286" y="188" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Varnish</text>
+<text x="286" y="210" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Anonymous HTML</text>
+<text x="286" y="228" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">from memory.</text>
+<text x="286" y="246" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Purge on edit.</text>
+<rect x="490" y="160" width="180" height="160" rx="12" fill="#241e18" stroke="#e39a52" stroke-width="1.5"/>
+<text x="506" y="188" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Drupal</text>
+<text x="506" y="210" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">PHP, CSS,</text>
+<text x="506" y="228" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">HTML.</text>
+<rect x="720" y="180" width="200" height="120" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<text x="736" y="208" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">MySQL</text>
+<text x="736" y="230" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Content and</text>
+<text x="736" y="248" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">accounts.</text>
+<line x1="236" y1="240" x2="270" y2="240" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="450" y1="240" x2="490" y2="240" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="670" y1="240" x2="720" y2="240" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
 </svg>

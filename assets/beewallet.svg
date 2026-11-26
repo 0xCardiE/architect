@@ -12,9 +12,9 @@
 <text x="56" y="228" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Keys and settings stay</text>
 <text x="56" y="246" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">in the extension.</text>
 <rect x="430" y="80" width="240" height="100" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
-<text x="446" y="108" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Gnosis chain</text>
-<text x="446" y="130" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Postage stamp contract.</text>
-<text x="446" y="148" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Pay for a batch.</text>
+<text x="446" y="108" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Relay, then Gnosis</text>
+<text x="446" y="130" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Relay swaps into BZZ.</text>
+<text x="446" y="148" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Stamp contract is on Gnosis.</text>
 <rect x="430" y="250" width="240" height="110" rx="12" fill="#241e18" stroke="#e39a52" stroke-width="1.5"/>
 <text x="446" y="278" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Bee API</text>
 <text x="446" y="300" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Default is a Bee URL</text>

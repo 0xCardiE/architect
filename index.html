@@ -32,6 +32,9 @@
         <a href="#foreo">Foreo</a>
         <a href="#king">King Trivia</a>
         <a href="#arabba">Arabba</a>
+        <a href="#early">Early web</a>
+        <p class="group">Contributions</p>
+        <a href="#eliza">Eliza OS</a>
       </nav>
       <p class="contact">
         <a href="mailto:marko@arabba.hr">marko@arabba.hr</a><br />
@@ -56,7 +59,16 @@
             <li>Staking registry. A storage node stakes BZZ. At this stage the stake is not withdrawable. A node must have staked at least two rounds before it can apply.</li>
             <li>Redistribution. Commit, reveal, then claim. The winner is paid the value of batches that expired in that round.</li>
             <li>Price oracle. The number of agreeing nodes in a neighbourhood moves the price of storage. The target used in the contracts is four nodes.</li>
-            <li>Releases of these contracts, plus unit tests, integration tests, and Echidna fuzz tests. TypeScript around deployment and testing.</li>
+            <li>Releases of these contracts. A release is a reviewed deploy. Audits and hardening happen before that bytecode is what mainnet runs.</li>
+          </ul>
+          <h2>Technology</h2>
+          <ul class="points">
+            <li>Solidity is the contract language.</li>
+            <li>Hardhat compiles, deploys, and runs the local network. Mocha runs the unit and integration tests. Chai asserts them.</li>
+            <li>Echidna fuzzes invariants on redistribution, staking, and the price oracle, including commit, reveal, and claim.</li>
+            <li>Foundry is the other Solidity toolchain. Projects set up with forge use forge test and forge script instead of Hardhat.</li>
+            <li>Truffle is the older runner. The earlier Swarm contract repo still uses the Hardhat Truffle plugin, because those tests started as Truffle tests.</li>
+            <li>TypeScript is the deploy and test tooling around the contracts. Git is the history.</li>
           </ul>
           <h2>How a round works</h2>
           <ul class="points">
@@ -69,7 +81,7 @@
           <h2>What this is not</h2>
           <p>This is not the Bee node and not the website. Bee stores and serves chunks. These contracts decide who gets paid for doing that, and what a batch costs.</p>
           <ul class="facts">
-            <li>Solidity</li><li>Postage</li><li>Staking</li><li>Redistribution</li><li>Echidna</li><li>TypeScript</li>
+            <li>Solidity</li><li>Hardhat</li><li>Foundry</li><li>Truffle</li><li>Mocha</li><li>Chai</li><li>Echidna</li><li>Audits</li><li>TypeScript</li><li>Git</li>
           </ul>
           <p class="links"><a href="https://www.ethswarm.org/">ethswarm.org</a></p>
         </div>
@@ -88,7 +100,7 @@
           <h2>What was made</h2>
           <ul class="points">
             <li>A Next.js app. Wallet connect, a buy form, an upload list, a file list, and settings.</li>
-            <li>Buy storage from a chain the wallet already holds. Relay is the swap path onto BZZ. Gas on the destination chain is topped up only when it is short.</li>
+            <li>Buy storage from a chain the wallet already holds. Relay quotes the swap into BZZ. The wallet signs each step Relay returns. Gas on the destination chain is topped up only when it is short.</li>
             <li>A postage batch is created for the upload. Chunks are BMT-hashed and postage-stamped in the browser, then POSTed to a Bee node.</li>
             <li>Three ways to reach a node: the public Bee gateway, a local node, or a self-hosted remote node.</li>
             <li>ENS can point a name at the Swarm hash. Upload history is kept in the browser.</li>
@@ -97,12 +109,21 @@
           <ul class="points">
             <li>The page is a static Next.js export. It can itself be uploaded to Swarm and opened through a gateway.</li>
             <li>The wallet signs the stamp purchase. The browser then talks to the Bee API for the upload. The Bee node is the only server in the path.</li>
-            <li>If the node is not on localhost, a small proxy can sit in front of it. In the repo that proxy is nginx plus an Express process that forwards Bee routes. It is not an application backend. It does not store files or accounts.</li>
+            <li>If the node is not on localhost, a small proxy can sit in front of it. In the repo that proxy is nginx plus an Express process on Node.js that forwards Bee routes. It is not an application backend. It does not store files or accounts.</li>
+          </ul>
+          <h2>Technology</h2>
+          <ul class="points">
+            <li>Next.js 14, React, and TypeScript. Styling is CSS modules. TanStack Query caches the requests the page makes.</li>
+            <li>Wallet connect is RainbowKit, on wagmi and viem. viem sends the chain calls. ethers.js is the Hardhat side, for compiling and verifying the stamp-router contracts.</li>
+            <li>Relay is the swap. The app posts a quote to the Relay API, the user signs the steps, and Relay executes the cross-chain swap into BZZ. Slippage is a field on that quote.</li>
+            <li>The LI.FI SDK is still in the app. It is the DeFi SDK Jumper is built on. Beeport uses it for the chain list, the token list, and the wallet config. Executing the swap through LI.FI was removed. Jumper is that product. Relay does the trade.</li>
+            <li>Alchemy is a hosted RPC for chains the public endpoints do not cover well. Infura is the other hosted RPC in the same role on contract reads and deploys: a URL, not a node we run.</li>
+            <li>Hardhat deploys and verifies the stamp router. Archives go through JSZip, tar, and pako before the Bee upload.</li>
           </ul>
           <h2>What this is not</h2>
           <p>Beeport does not keep a copy of the files. Anyone with the hash can read them from Swarm, and they cannot be deleted. They disappear when the postage expires.</p>
           <ul class="facts">
-            <li>Next.js</li><li>React</li><li>TypeScript</li><li>RainbowKit</li><li>viem</li><li>Relay</li>
+            <li>Next.js</li><li>React</li><li>TypeScript</li><li>wagmi</li><li>viem</li><li>ethers.js</li><li>Relay</li><li>LI.FI</li><li>Jumper</li><li>Alchemy</li><li>Hardhat</li><li>Node.js</li>
           </ul>
           <p class="links"><a href="https://beeport.ethswarm.org/">beeport.ethswarm.org</a></p>
         </div>
@@ -121,7 +142,7 @@
           <h2>What was made</h2>
           <ul class="points">
             <li>The extension UI is React on Vite. Chain calls go through viem.</li>
-            <li>Postage is bought on Gnosis. The stamp contract is the one from the Swarm incentive system.</li>
+            <li>Paying for storage is a Relay swap into BZZ, then the postage stamp contract on Gnosis. Relay quotes the route. viem encodes the approve and the stamp call. The extension signs each step. Relay reports status until the swap completes or the funds are refunded.</li>
             <li>Uploads go to a Bee API URL. The default in development is a local node on port 1633. The user can point it somewhere else in settings. The node has to allow the extension origin.</li>
             <li>The screens are home, storage, upload, files, and activity.</li>
           </ul>
@@ -131,10 +152,16 @@
             <li>The build output is an unpacked extension. Playwright covers the UI.</li>
             <li>Keys and the Bee URL stay in the extension. The bytes go to whatever Bee node that URL names.</li>
           </ul>
+          <h2>Technology</h2>
+          <ul class="points">
+            <li>TypeScript, React, and Vite. The package is a Chrome extension. Chain calls are viem, not a wallet SDK.</li>
+            <li>Relay is the only swap integration. There is no LI.FI path in the extension. The quote goes to api.relay.link, and the signed steps come back as transactions the extension sends.</li>
+            <li>Playwright covers the UI. There is no BeeWallet API.</li>
+          </ul>
           <h2>What this is not</h2>
           <p>BeeWallet is not a general Ethereum wallet and not a hosted drive. It buys stamps and uploads.</p>
           <ul class="facts">
-            <li>TypeScript</li><li>React</li><li>Vite</li><li>viem</li><li>Playwright</li>
+            <li>TypeScript</li><li>React</li><li>Vite</li><li>viem</li><li>Relay</li><li>Playwright</li><li>Chrome extension</li>
           </ul>
           <p class="links">
             <a href="https://chromewebstore.google.com/detail/beewallet/ijiliibiampbpaabdcdncfjpenepbiam">Chrome Web Store</a>
@@ -154,10 +181,10 @@
           <p class="lead">An open-source EVM wallet for Chrome. The point of the architecture is that a signature happens after the request has been decoded and simulated on the machine.</p>
           <h2>What was made</h2>
           <ul class="points">
-            <li>A Chrome extension in TypeScript, React, and viem. It speaks the same request shape MetaMask dapps already use.</li>
+            <li>A browser extension for Chrome, Brave, Opera, and Arc, in TypeScript, React, and viem. It speaks the same request shape MetaMask dapps already use. The build is Webpack.</li>
             <li>The confirm screen shows the selector, the decoded function and arguments, the raw calldata, contract and proxy information, gas, and a local eth_call. Solidity source is shown when it can be fetched.</li>
             <li>Keys stay on the machine. Ledger and Trezor confirm on the device.</li>
-            <li>Each chain has its own RPC list. Doctor checks chain id, latency, and errors, and moves to another endpoint when one fails.</li>
+            <li>Each chain has its own RPC list. Doctor checks eth_chainId, latency, and errors, and moves to another endpoint when one fails.</li>
             <li>Swaps go through LI.FI. ENS is in the wallet. Multisend uses Disperse. History uses an explorer, with an API key the user supplies. Revoke covers ERC-20 allowances, NFT operators, and Permit2.</li>
           </ul>
           <h2>How it is put together</h2>
@@ -165,13 +192,13 @@
             <li>The extension is the whole product. There is no 1337 server and no analytics.</li>
             <li>Simulation is an eth_call from the extension to the RPC the user picked. It is not a private mempool and not a hosted simulator.</li>
             <li>LavaMoat locks the build down so a dependency cannot quietly gain new capabilities.</li>
-            <li>The website is a separate Next.js app. It explains the wallet. It does not hold keys.</li>
+            <li>The website is a separate Next.js and React app, with Tailwind for the layout. It explains the wallet. It does not hold keys. JavaScript on the page is the marketing site, not the signer.</li>
             <li>Tests are Vitest and Playwright.</li>
           </ul>
           <h2>What this is not</h2>
           <p>1337 does not run an RPC, an indexer, or a swap router. Those are other people’s services, called from the extension.</p>
           <ul class="facts">
-            <li>TypeScript</li><li>React</li><li>viem</li><li>Webpack</li><li>LavaMoat</li><li>Vitest</li><li>Playwright</li>
+            <li>TypeScript</li><li>JavaScript</li><li>React</li><li>Next.js</li><li>viem</li><li>Webpack</li><li>LavaMoat</li><li>LI.FI</li><li>Vitest</li><li>Playwright</li>
           </ul>
           <p class="links">
             <a href="https://1337wallet.io/">1337wallet.io</a>
@@ -205,10 +232,15 @@
             <li>NFTs come from the RPC’s DAS API. If the RPC has no DAS, Saber uses the public Magic Eden API, which does not list compressed NFTs.</li>
             <li>DeFi positions that are detected automatically are JLP, Jupiter Lend, Kamino Lend, and the Phoenix account.</li>
           </ul>
+          <h2>Technology</h2>
+          <ul class="points">
+            <li>TypeScript, React, and Vite, running as a Chrome extension in the side panel. Solana Kit is the chain client. The recovery phrase is BIP-39. tweetnacl signs.</li>
+            <li>Jupiter is the swap, the holdings read, and the liquid-stake route. Phoenix is the perps program. Stakewiz is the validator list. Magic Eden or DAS is the NFT read.</li>
+          </ul>
           <h2>What this is not</h2>
           <p>There is no Saber indexer and no Saber API. If Jupiter, Phoenix, Stakewiz, or the RPC is down, that part of the wallet is down.</p>
           <ul class="facts">
-            <li>TypeScript</li><li>React</li><li>Vite</li><li>Solana Kit</li><li>Jupiter</li><li>Phoenix</li>
+            <li>TypeScript</li><li>React</li><li>Vite</li><li>Solana Kit</li><li>Jupiter</li><li>Phoenix</li><li>Chrome extension</li>
           </ul>
           <p class="links">
             <a href="https://0xcardie.github.io/saberwallet/">Website</a>
@@ -241,10 +273,16 @@
             <li>Host-key verification and a biometric lock sit on the phone. The website is a Vite and React explanation plus the pair script. It does not store sessions.</li>
             <li>Cursor, Codex, Claude Code, or any other program works if it is already running in tmux. Termal does not host a model.</li>
           </ul>
+          <h2>Technology</h2>
+          <ul class="points">
+            <li>Flutter and Dart for iOS and Android. Riverpod holds state. go_router is navigation. dartssh2 is the SSH client. xterm is the terminal view. SFTP brings screenshots and files back.</li>
+            <li>The site is TypeScript, React, and Vite. It explains the app and serves the pair script. It does not store a session.</li>
+            <li>tmux is the session on the computer. The phone is a client of that session.</li>
+          </ul>
           <h2>What this is not</h2>
           <p>Termal is not a hosted coding agent and not a general SSH client. The computer is the system of record.</p>
           <ul class="facts">
-            <li>Flutter</li><li>Dart</li><li>dartssh2</li><li>xterm</li><li>Riverpod</li><li>React</li><li>Vite</li>
+            <li>Flutter</li><li>Dart</li><li>Riverpod</li><li>go_router</li><li>dartssh2</li><li>xterm</li><li>tmux</li><li>TypeScript</li><li>React</li><li>Vite</li>
           </ul>
           <p class="links">
             <a href="https://termal.dev/">termal.dev</a>
@@ -277,10 +315,17 @@
             <li>Off-chain authorization is an EIP-712 signature over the intended call, checked in the module. The chain still executes the swap or the AAVE call.</li>
             <li>The AAVE module in that repo is deployed on Base. The app lists many EVM chains for funding and swaps.</li>
           </ul>
+          <h2>Technology</h2>
+          <ul class="points">
+            <li>Solidity for the Safe modules. TypeScript and React for the app that deploys a 1/1 Safe and keeps the configuration in the browser.</li>
+            <li>ERC-4337 is how the Safe is deployed and how a user operation is submitted. EIP-7702 is the other account-abstraction path in this work, attaching contract code to an existing key.</li>
+            <li>Dynamic SDK is the session and the embedded wallet connection. Biconomy SDK is the account-abstraction client on that path: building the user operation and talking to a bundler and paymaster.</li>
+            <li>Gelato is the gas tank on the Safe app, so the agent does not need ETH in the Safe for every call. EIP-712 is the signature the Relay module checks before it spends an allowance.</li>
+          </ul>
           <h2>What this is not</h2>
           <p>NMT is not a hosted trading wallet. The Safe and the modules are the system. The React app is how you deploy and drive them.</p>
           <ul class="facts">
-            <li>Solidity</li><li>ERC-4337</li><li>EIP-7702</li><li>Safe</li><li>EIP-712</li><li>AAVE</li><li>Gelato</li>
+            <li>Solidity</li><li>TypeScript</li><li>React</li><li>ERC-4337</li><li>EIP-7702</li><li>Safe</li><li>Biconomy</li><li>Dynamic</li><li>Gelato</li><li>EIP-712</li>
           </ul>
           <p class="links"><a href="https://newmarkettrading.com/">newmarkettrading.com</a></p>
         </div>
@@ -306,10 +351,20 @@
           </ul>
           <h2>How it is put together</h2>
           <p>The contract is the source of ownership. The media pointer is either a content hash on IPFS or Arweave, or bytes in the contract. Trading and randomness are other contracts the token calls or is called by. Indexing is a separate read model so the UI does not walk the chain for every query.</p>
+          <h2>Technology</h2>
+          <ul class="points">
+            <li>Solidity, with two upgrade shapes. A proxy keeps one address and points it at a new implementation. A diamond splits the logic across facets so the contract can grow without hitting the size limit.</li>
+            <li>ERC-20 for the fungible token, ERC-721 for the NFT. On-chain art uses Nouns-style RLE, so the image is bytes in the contract instead of a URL. Off-chain art is a content hash on IPFS or Arweave.</li>
+            <li>ethers.js, with the Uniswap V2 and V3 SDKs, builds the quotes, the swaps, and the arbitrage bots. web3.js is the other client, used for scripts and contract calls that were not written on ethers. Uniswap clones use the same router shape.</li>
+            <li>OpenSea Seaport and Sudoswap are the marketplace contracts the tokens list against. Seaport is an order book of signed orders. Sudoswap is a pool that quotes the NFT against a token.</li>
+            <li>Chainlink VRF is the randomness. Chainlink Keepers fire the scheduled call. Price-feed oracles are the other Chainlink read, a number the contract uses instead of trusting the caller.</li>
+            <li>The Graph indexes the events into GraphQL. Custom subgraphs are the ones written for these contracts, so a page can ask for a wallet’s tokens without scanning logs. Moralis is the other read API, for metadata and ownership when a subgraph is not the right tool.</li>
+            <li>Alchemy and Infura are the hosted RPCs behind deploys and reads. React is the front end on top of those reads.</li>
+          </ul>
           <h2>What this is not</h2>
           <p>There is no single NFT application server in this work. Each piece is a contract, a storage choice, or an indexer.</p>
           <ul class="facts">
-            <li>Solidity</li><li>ERC-721</li><li>Diamond</li><li>IPFS</li><li>Chainlink</li><li>Uniswap</li><li>The Graph</li>
+            <li>Solidity</li><li>ERC-20</li><li>ERC-721</li><li>ethers.js</li><li>web3.js</li><li>Uniswap</li><li>Seaport</li><li>Sudoswap</li><li>Chainlink</li><li>The Graph</li><li>IPFS</li><li>Arweave</li><li>Moralis</li><li>Alchemy</li><li>Infura</li><li>React</li>
           </ul>
         </div>
       </article>
@@ -364,10 +419,36 @@
             <li>Two read APIs on purpose. JSON:API is the resource shape Drupal already has. GraphQL is there when a page needs a joined query.</li>
             <li>The queue is the boundary between “the customer paid” and “the warehouse, the mail, the rest of the integrations.”</li>
           </ul>
+          <h2>Making it fast</h2>
+          <ul class="points">
+            <li>Critical CSS for the first screen, so the browser paints the layout before the rest of the stylesheet arrives.</li>
+            <li>CSS and JavaScript aggregation in Drupal. One or a few files, instead of a request per module. SCSS is the source. The browser gets the compiled CSS.</li>
+            <li>Image styles and responsive images, so a product grid does not download the original file. Width and height are set on the image, so the layout does not jump when it loads. Images below the fold load later.</li>
+            <li>BigPipe sends the page shell first. Personalized pieces, such as the cart and the account, stream in after. The anonymous layout does not wait on them.</li>
+            <li>The React app is split by route. The catalog bundle does not include checkout and account.</li>
+            <li>Cache tags on the render arrays. Editing a product invalidates that product and the lists that include it, not the whole site.</li>
+          </ul>
+          <h2>Cache and search</h2>
+          <ul class="points">
+            <li>Internal Page Cache stores a full anonymous page.</li>
+            <li>Dynamic Page Cache stores pages that vary, with the personalized parts left as placeholders.</li>
+            <li>Render cache stores the expensive pieces: a product, a listing, a menu.</li>
+            <li>Redis is the cache backend. Those bins live in Redis instead of MySQL, so a cache read is not another database query. Redis also holds sessions and frequently read config.</li>
+            <li>Memcached sits beside Redis for rendered fragments that are large and short-lived.</li>
+            <li>Fastly is the CDN in front of the assets and the cacheable HTML and API responses. A hit never reaches the origin. That is the global cache.</li>
+            <li>Solr is the catalog search. A filter or a facet hits the index, not a scan of MySQL.</li>
+          </ul>
+          <h2>Delivery</h2>
+          <ul class="points">
+            <li>Git is the history. GitLab is the CI/CD: pipelines on a pull request, review before merge, then load and stress tests. QA sits on that pipeline.</li>
+            <li>Vagrant is the local machine, built to match what production runs. Docker packages a service when it should start the same way everywhere, including the workers. AWS is where the store is hosted.</li>
+            <li>New Relic shows the slow transactions in production. Datadog is the other view of the same system, including the queues and the hosts. DevOps here means the same people owned the pipeline, the caches, and those alerts.</li>
+            <li>Node.js is the runtime for a worker or a small service that did not belong in another PHP module. KeystoneJS was the Node CMS for content that fit a document better than a Drupal node, with MongoDB as its store.</li>
+          </ul>
           <h2>What this is not</h2>
-          <p>The live site today is the store. The architecture above is the system that was put in place for it: decoupled front end, API-first Drupal, and workers for orders.</p>
+          <p>The live site today is the store. The architecture above is the system that was put in place for it: decoupled front end, API-first Drupal, workers for orders, and a cache in front of PHP.</p>
           <ul class="facts">
-            <li>PHP</li><li>Drupal</li><li>Symfony</li><li>React</li><li>JSON:API</li><li>GraphQL</li><li>RabbitMQ</li>
+            <li>PHP</li><li>Drupal</li><li>Symfony</li><li>Twig</li><li>React</li><li>JavaScript</li><li>SCSS</li><li>JSON:API</li><li>GraphQL</li><li>Redis</li><li>Memcached</li><li>Fastly</li><li>Solr</li><li>RabbitMQ</li><li>MySQL</li><li>Node.js</li><li>KeystoneJS</li><li>MongoDB</li><li>GitLab</li><li>Docker</li><li>Vagrant</li><li>AWS</li>
           </ul>
           <p class="links"><a href="https://www.lelo.com/">lelo.com</a></p>
         </div>
@@ -393,10 +474,18 @@
           </ul>
           <h2>How it is put together</h2>
           <p>The shop is one application that has to price a product in the visitor’s currency and language. Payment providers sit behind that application rather than inside the theme. The CDN and the two caches take the repeated reads off PHP. Fraud and customer care are separate internal tools, not pages on the shop.</p>
+          <h2>Technology</h2>
+          <ul class="points">
+            <li>PHP, Drupal, and Symfony are the application. The theme is HTML, CSS, SCSS, and JavaScript. SCSS is compiled. Drupal aggregates the CSS and JavaScript the theme and the modules add.</li>
+            <li>PayPal, Stripe, Alipay, iDEAL, Sofort, and Sezzle are payment plugins behind one checkout. The theme asks the shop to take payment. It does not talk to the provider itself. Sezzle is the pay-later option. iDEAL and Sofort are the bank redirects. Alipay is the additional wallet. Stripe and PayPal are the card and account paths.</li>
+            <li>Mailchimp is the list. Mandrill sends the transactional mail, such as the order confirmation, through the same application rather than from the theme.</li>
+            <li>The CDN caches static files and anonymous HTML at the edge. Redis holds sessions and hot values, including rendered pieces and data the shop reads on every request. Memcached holds large rendered fragments that expire quickly. MySQL stays the database. It is not the cache.</li>
+            <li>New Relic is the production trace: which transaction is slow, and which call to a payment provider is the cause. XHProf profiles one PHP request and shows the function that took the time.</li>
+          </ul>
           <h2>What this is not</h2>
           <p>This was not a decoupled React storefront. That split came later, on Lelo. Foreo is the monolith plus the payment and cache edges.</p>
           <ul class="facts">
-            <li>PHP</li><li>Drupal</li><li>Symfony</li><li>Redis</li><li>Memcached</li><li>Stripe</li><li>PayPal</li>
+            <li>PHP</li><li>Drupal</li><li>Symfony</li><li>HTML</li><li>CSS</li><li>SCSS</li><li>JavaScript</li><li>CDN</li><li>Redis</li><li>Memcached</li><li>MySQL</li><li>Stripe</li><li>PayPal</li><li>Alipay</li><li>iDEAL</li><li>Sofort</li><li>Sezzle</li><li>Mailchimp</li><li>Mandrill</li><li>New Relic</li><li>XHProf</li>
           </ul>
           <p class="links"><a href="https://www.foreo.com/">foreo.com</a></p>
         </div>
@@ -420,10 +509,15 @@
           </ul>
           <h2>How it is put together</h2>
           <p>Drupal is the application. Modules hold the game, the venue, and the payment rules. The public site and the player app, where you join a live game with a code, are the two clients of that product. The player app’s current internals are not something this page invents.</p>
+          <h2>Technology</h2>
+          <ul class="points">
+            <li>Drupal and PHP. Custom modules for the game, the venue, the integrations, and the payments. The theme is SCSS compiled to CSS, and HTML. MySQL holds the content and the accounts.</li>
+            <li>Varnish sits in front of Drupal. An anonymous page is served from memory. A content change purges that URL. A logged-in request, and a live game, pass through to Drupal. Varnish is not the database and not the payment path.</li>
+          </ul>
           <h2>What this is not</h2>
           <p>King Trivia is not a static marketing site with a form. The modules and the payments are the product.</p>
           <ul class="facts">
-            <li>Drupal</li><li>PHP</li><li>MySQL</li><li>SCSS</li><li>HTML</li>
+            <li>Drupal</li><li>PHP</li><li>MySQL</li><li>SCSS</li><li>HTML</li><li>CSS</li><li>Varnish</li>
           </ul>
           <p class="links">
             <a href="https://kingtrivia.com/">kingtrivia.com</a>
@@ -449,11 +543,64 @@
           </ul>
           <h2>How it is put together</h2>
           <p>Each site is a Drupal build. Content types and modules change with the job. The database is MySQL. There is no separate service layer in this body of work to describe beyond that.</p>
+          <h2>Technology</h2>
+          <ul class="points">
+            <li>Drupal and PHP, with themes in CSS and HTML. MySQL holds the content and the accounts.</li>
+            <li>Varnish is in front of Drupal on these sites too. Anonymous HTML comes from memory. An edit purges the URL. The next request rebuilds it in Drupal and Varnish stores the new copy.</li>
+          </ul>
           <h2>What this is not</h2>
           <p>These were not a single product. They were repeated deliveries on the same architecture.</p>
           <ul class="facts">
-            <li>Drupal</li><li>PHP</li><li>MySQL</li><li>CSS</li><li>HTML</li>
+            <li>Drupal</li><li>PHP</li><li>MySQL</li><li>CSS</li><li>HTML</li><li>Varnish</li>
           </ul>
+        </div>
+      </article>
+
+      <article class="panel" id="early">
+        <figure class="stage">
+          <button type="button" data-lightbox aria-label="Enlarge diagram">
+            <img src="assets/early.svg" alt="Diagram of an HTML page, an ASP or PHP server page, and Flash games" />
+          </button>
+          <figcaption>Page, server, Flash</figcaption>
+        </figure>
+        <div class="copy">
+          <h1>Early web</h1>
+          <p class="lead">Freelance sites before the Drupal work. A page was HTML, the dynamic part was ASP or PHP, and the motion was Flash.</p>
+          <h2>What was made</h2>
+          <ul class="points">
+            <li>Websites in HTML, with ASP or PHP generating the parts that change per request.</li>
+            <li>Dynamic front ends in Flash, written in ActionScript 1.0 and 2.0.</li>
+            <li>Seven Flash games shipped for the web. The game ran in the player. The page around it was HTML.</li>
+          </ul>
+          <h2>How it is put together</h2>
+          <p>ASP and PHP both build the HTML on the server and send a finished page. Flash is a separate file embedded in that page. ActionScript is the program inside the file. There is no separate API and no cache layer in this work.</p>
+          <ul class="facts">
+            <li>HTML</li><li>ASP</li><li>PHP</li><li>Flash</li><li>ActionScript</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="panel" id="eliza">
+        <figure class="stage">
+          <button type="button" data-lightbox aria-label="Enlarge diagram">
+            <img src="assets/eliza.svg" alt="Diagram of TypeScript commits into Eliza core and plugins, including CoinGecko" />
+          </button>
+          <figcaption>Core and plugins</figcaption>
+        </figure>
+        <div class="copy">
+          <h1>Eliza OS</h1>
+          <p class="lead">Contributions to someone else’s agent runtime. Not a system designed here. The work is TypeScript in the core and in the plugins.</p>
+          <h2>What was made</h2>
+          <ul class="points">
+            <li>TypeScript commits to the core, the part that runs an agent and loads plugins.</li>
+            <li>TypeScript commits to plugins. One of them is CoinGecko, so an agent can read a price without scraping a page.</li>
+          </ul>
+          <h2>How it is put together</h2>
+          <p>A plugin is a package the core loads. CoinGecko is that kind of package: the agent calls it, the plugin calls CoinGecko, the number comes back. The core stays the process. This page does not describe an Eliza deployment, because that was not the work.</p>
+          <ul class="facts">
+            <li>TypeScript</li><li>CoinGecko</li>
+          </ul>
+          <p class="links"><a href="https://elizaos.ai/">elizaos.ai</a></p>
         </div>
       </article>
     </main>

@@ -8,13 +8,13 @@
 <text x="28" y="36" fill="#e39a52" font-size="13" letter-spacing="1.4" font-family="system-ui,sans-serif">BEEPORT</text>
 <rect x="40" y="90" width="280" height="150" rx="12" fill="#241e18" stroke="#e39a52" stroke-width="1.5"/>
 <text x="56" y="118" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Browser</text>
-<text x="56" y="140" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Next.js app.</text>
+<text x="56" y="140" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Next.js. LI.FI for chains.</text>
 <text x="56" y="158" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Wallet connect.</text>
 <text x="56" y="176" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Hash and stamp chunks here.</text>
 <text x="56" y="194" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">No Beeport database.</text>
 <rect x="420" y="70" width="240" height="90" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
-<text x="436" y="98" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Wallet</text>
-<text x="436" y="120" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Pays for the stamp.</text>
+<text x="436" y="98" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Relay</text>
+<text x="436" y="120" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Quote. Wallet signs the steps.</text>
 <rect x="700" y="70" width="220" height="90" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
 <text x="716" y="98" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Postage contract</text>
 <text x="716" y="120" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Batch lives on chain.</text>

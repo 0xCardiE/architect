@@ -6,21 +6,24 @@
   </marker>
 </defs>
 <text x="28" y="36" fill="#e39a52" font-size="13" letter-spacing="1.4" font-family="system-ui,sans-serif">KING TRIVIA</text>
-<rect x="40" y="160" width="250" height="140" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
-<text x="56" y="188" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Public site</text>
-<text x="56" y="210" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Find a game.</text>
-<text x="56" y="228" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Formats, venues,</text>
-<text x="56" y="246" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">quizmasters.</text>
-<rect x="360" y="140" width="280" height="180" rx="12" fill="#241e18" stroke="#e39a52" stroke-width="1.5"/>
-<text x="376" y="168" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Drupal</text>
-<text x="376" y="190" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Custom modules.</text>
-<text x="376" y="208" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">MySQL.</text>
-<text x="376" y="226" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Theme in SCSS and HTML.</text>
-<text x="376" y="244" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Payments.</text>
-<rect x="700" y="160" width="220" height="140" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
-<text x="716" y="188" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Player app</text>
-<text x="716" y="210" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Join a live game</text>
-<text x="716" y="228" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">with a code.</text>
-<line x1="290" y1="230" x2="360" y2="230" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
-<line x1="640" y1="230" x2="700" y2="230" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="40" y="180" width="200" height="130" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<text x="56" y="208" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Public site</text>
+<text x="56" y="230" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Find a game.</text>
+<text x="56" y="248" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">SCSS and HTML.</text>
+<rect x="280" y="180" width="200" height="130" rx="12" fill="#241e18" stroke="#e39a52" stroke-width="1.5"/>
+<text x="296" y="208" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Varnish</text>
+<text x="296" y="230" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Anonymous pages</text>
+<text x="296" y="248" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">from memory.</text>
+<rect x="520" y="150" width="220" height="190" rx="12" fill="#241e18" stroke="#e39a52" stroke-width="1.5"/>
+<text x="536" y="178" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Drupal</text>
+<text x="536" y="200" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Custom modules.</text>
+<text x="536" y="218" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Payments.</text>
+<text x="536" y="236" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">MySQL behind it.</text>
+<rect x="780" y="180" width="150" height="130" rx="12" fill="#1b1916" stroke="#3d3832" stroke-width="1.5"/>
+<text x="796" y="208" fill="#f3eee4" font-size="15" font-weight="600" font-family="system-ui,sans-serif">Player app</text>
+<text x="796" y="230" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">Join with</text>
+<text x="796" y="248" fill="#b1aa9e" font-size="12.5" font-family="system-ui,sans-serif">a code.</text>
+<line x1="240" y1="245" x2="280" y2="245" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="480" y1="245" x2="520" y2="245" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="740" y1="245" x2="780" y2="245" stroke="#7c766c" stroke-width="1.4" marker-end="url(#arrow)"/>
 </svg>
