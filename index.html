@@ -33,8 +33,6 @@
         <a href="#king">King Trivia</a>
         <a href="#arabba">Arabba</a>
         <a href="#early">Early web</a>
-        <p class="group">Contributions</p>
-        <a href="#eliza">Eliza OS</a>
       </nav>
       <p class="contact">
         <a href="mailto:marko@arabba.hr">marko@arabba.hr</a><br />
@@ -78,8 +76,6 @@
             <li>A stake-weighted draw picks a truth teller. Nodes that revealed the same reserve and depth can be drawn as the beneficiary. The rest are frozen for longer.</li>
             <li>The next anchor is published with the seed, so the next neighbourhood can start hashing before commit opens.</li>
           </ul>
-          <h2>What this is not</h2>
-          <p>This is not the Bee node and not the website. Bee stores and serves chunks. These contracts decide who gets paid for doing that, and what a batch costs.</p>
           <ul class="facts">
             <li>Solidity</li><li>Hardhat</li><li>Foundry</li><li>Truffle</li><li>Mocha</li><li>Chai</li><li>Echidna</li><li>Audits</li><li>TypeScript</li><li>Git</li>
           </ul>
@@ -120,8 +116,6 @@
             <li>Alchemy is a hosted RPC for chains the public endpoints do not cover well. Infura is the other hosted RPC in the same role on contract reads and deploys: a URL, not a node we run.</li>
             <li>Hardhat deploys and verifies the stamp router. Archives go through JSZip, tar, and pako before the Bee upload.</li>
           </ul>
-          <h2>What this is not</h2>
-          <p>Beeport does not keep a copy of the files. Anyone with the hash can read them from Swarm, and they cannot be deleted. They disappear when the postage expires.</p>
           <ul class="facts">
             <li>Next.js</li><li>React</li><li>TypeScript</li><li>wagmi</li><li>viem</li><li>ethers.js</li><li>Relay</li><li>LI.FI</li><li>Jumper</li><li>Alchemy</li><li>Hardhat</li><li>Node.js</li>
           </ul>
@@ -158,8 +152,6 @@
             <li>Relay is the only swap integration. There is no LI.FI path in the extension. The quote goes to api.relay.link, and the signed steps come back as transactions the extension sends.</li>
             <li>Playwright covers the UI. There is no BeeWallet API.</li>
           </ul>
-          <h2>What this is not</h2>
-          <p>BeeWallet is not a general Ethereum wallet and not a hosted drive. It buys stamps and uploads.</p>
           <ul class="facts">
             <li>TypeScript</li><li>React</li><li>Vite</li><li>viem</li><li>Relay</li><li>Playwright</li><li>Chrome extension</li>
           </ul>
@@ -195,8 +187,6 @@
             <li>The website is a separate Next.js and React app, with Tailwind for the layout. It explains the wallet. It does not hold keys. JavaScript on the page is the marketing site, not the signer.</li>
             <li>Tests are Vitest and Playwright.</li>
           </ul>
-          <h2>What this is not</h2>
-          <p>1337 does not run an RPC, an indexer, or a swap router. Those are other people’s services, called from the extension.</p>
           <ul class="facts">
             <li>TypeScript</li><li>JavaScript</li><li>React</li><li>Next.js</li><li>viem</li><li>Webpack</li><li>LavaMoat</li><li>LI.FI</li><li>Vitest</li><li>Playwright</li>
           </ul>
@@ -237,8 +227,6 @@
             <li>TypeScript, React, and Vite, running as a Chrome extension in the side panel. Solana Kit is the chain client. The recovery phrase is BIP-39. tweetnacl signs.</li>
             <li>Jupiter is the swap, the holdings read, and the liquid-stake route. Phoenix is the perps program. Stakewiz is the validator list. Magic Eden or DAS is the NFT read.</li>
           </ul>
-          <h2>What this is not</h2>
-          <p>There is no Saber indexer and no Saber API. If Jupiter, Phoenix, Stakewiz, or the RPC is down, that part of the wallet is down.</p>
           <ul class="facts">
             <li>TypeScript</li><li>React</li><li>Vite</li><li>Solana Kit</li><li>Jupiter</li><li>Phoenix</li><li>Chrome extension</li>
           </ul>
@@ -279,8 +267,6 @@
             <li>The site is TypeScript, React, and Vite. It explains the app and serves the pair script. It does not store a session.</li>
             <li>tmux is the session on the computer. The phone is a client of that session.</li>
           </ul>
-          <h2>What this is not</h2>
-          <p>Termal is not a hosted coding agent and not a general SSH client. The computer is the system of record.</p>
           <ul class="facts">
             <li>Flutter</li><li>Dart</li><li>Riverpod</li><li>go_router</li><li>dartssh2</li><li>xterm</li><li>tmux</li><li>TypeScript</li><li>React</li><li>Vite</li>
           </ul>
@@ -322,8 +308,6 @@
             <li>Dynamic SDK is the session and the embedded wallet connection. Biconomy SDK is the account-abstraction client on that path: building the user operation and talking to a bundler and paymaster.</li>
             <li>Gelato is the gas tank on the Safe app, so the agent does not need ETH in the Safe for every call. EIP-712 is the signature the Relay module checks before it spends an allowance.</li>
           </ul>
-          <h2>What this is not</h2>
-          <p>NMT is not a hosted trading wallet. The Safe and the modules are the system. The React app is how you deploy and drive them.</p>
           <ul class="facts">
             <li>Solidity</li><li>TypeScript</li><li>React</li><li>ERC-4337</li><li>EIP-7702</li><li>Safe</li><li>Biconomy</li><li>Dynamic</li><li>Gelato</li><li>EIP-712</li>
           </ul>
@@ -361,8 +345,6 @@
             <li>The Graph indexes the events into GraphQL. Custom subgraphs are the ones written for these contracts, so a page can ask for a wallet’s tokens without scanning logs. Moralis is the other read API, for metadata and ownership when a subgraph is not the right tool.</li>
             <li>Alchemy and Infura are the hosted RPCs behind deploys and reads. React is the front end on top of those reads.</li>
           </ul>
-          <h2>What this is not</h2>
-          <p>There is no single NFT application server in this work. Each piece is a contract, a storage choice, or an indexer.</p>
           <ul class="facts">
             <li>Solidity</li><li>ERC-20</li><li>ERC-721</li><li>ethers.js</li><li>web3.js</li><li>Uniswap</li><li>Seaport</li><li>Sudoswap</li><li>Chainlink</li><li>The Graph</li><li>IPFS</li><li>Arweave</li><li>Moralis</li><li>Alchemy</li><li>Infura</li><li>React</li>
           </ul>
@@ -387,8 +369,6 @@
           </ul>
           <h2>How it is put together</h2>
           <p>Two inputs. The stream says what was played. The till says what sold. The model sits on top of the join. There is no separate serving architecture to describe beyond that proof of concept.</p>
-          <h2>What this is not</h2>
-          <p>This was not a launched music product. It was the research pipeline.</p>
           <ul class="facts">
             <li>Python</li><li>TensorFlow</li><li>Streaming</li><li>Point of sale</li>
           </ul>
@@ -445,8 +425,6 @@
             <li>New Relic shows the slow transactions in production. Datadog is the other view of the same system, including the queues and the hosts. DevOps here means the same people owned the pipeline, the caches, and those alerts.</li>
             <li>Node.js is the runtime for a worker or a small service that did not belong in another PHP module. KeystoneJS was the Node CMS for content that fit a document better than a Drupal node, with MongoDB as its store.</li>
           </ul>
-          <h2>What this is not</h2>
-          <p>The live site today is the store. The architecture above is the system that was put in place for it: decoupled front end, API-first Drupal, workers for orders, and a cache in front of PHP.</p>
           <ul class="facts">
             <li>PHP</li><li>Drupal</li><li>Symfony</li><li>Twig</li><li>React</li><li>JavaScript</li><li>SCSS</li><li>JSON:API</li><li>GraphQL</li><li>Redis</li><li>Memcached</li><li>Fastly</li><li>Solr</li><li>RabbitMQ</li><li>MySQL</li><li>Node.js</li><li>KeystoneJS</li><li>MongoDB</li><li>GitLab</li><li>Docker</li><li>Vagrant</li><li>AWS</li>
           </ul>
@@ -482,8 +460,6 @@
             <li>The CDN caches static files and anonymous HTML at the edge. Redis holds sessions and hot values, including rendered pieces and data the shop reads on every request. Memcached holds large rendered fragments that expire quickly. MySQL stays the database. It is not the cache.</li>
             <li>New Relic is the production trace: which transaction is slow, and which call to a payment provider is the cause. XHProf profiles one PHP request and shows the function that took the time.</li>
           </ul>
-          <h2>What this is not</h2>
-          <p>This was not a decoupled React storefront. That split came later, on Lelo. Foreo is the monolith plus the payment and cache edges.</p>
           <ul class="facts">
             <li>PHP</li><li>Drupal</li><li>Symfony</li><li>HTML</li><li>CSS</li><li>SCSS</li><li>JavaScript</li><li>CDN</li><li>Redis</li><li>Memcached</li><li>MySQL</li><li>Stripe</li><li>PayPal</li><li>Alipay</li><li>iDEAL</li><li>Sofort</li><li>Sezzle</li><li>Mailchimp</li><li>Mandrill</li><li>New Relic</li><li>XHProf</li>
           </ul>
@@ -512,16 +488,13 @@
           <h2>Technology</h2>
           <ul class="points">
             <li>Drupal and PHP. Custom modules for the game, the venue, the integrations, and the payments. The theme is SCSS compiled to CSS, and HTML. MySQL holds the content and the accounts.</li>
-            <li>Varnish sits in front of Drupal. An anonymous page is served from memory. A content change purges that URL. A logged-in request, and a live game, pass through to Drupal. Varnish is not the database and not the payment path.</li>
+            <li>Varnish sits in front of Drupal. An anonymous page is served from memory. A content change purges that URL. A logged-in request, and a live game, pass through to Drupal.</li>
           </ul>
-          <h2>What this is not</h2>
-          <p>King Trivia is not a static marketing site with a form. The modules and the payments are the product.</p>
           <ul class="facts">
             <li>Drupal</li><li>PHP</li><li>MySQL</li><li>SCSS</li><li>HTML</li><li>CSS</li><li>Varnish</li>
           </ul>
           <p class="links">
             <a target="_blank" rel="noopener noreferrer" href="https://kingtrivia.com/">kingtrivia.com</a>
-            <a target="_blank" rel="noopener noreferrer" href="https://play.kingtrivia.com/">Play</a>
           </p>
         </div>
       </article>
@@ -548,8 +521,6 @@
             <li>Drupal and PHP, with themes in CSS and HTML. MySQL holds the content and the accounts.</li>
             <li>Varnish is in front of Drupal on these sites too. Anonymous HTML comes from memory. An edit purges the URL. The next request rebuilds it in Drupal and Varnish stores the new copy.</li>
           </ul>
-          <h2>What this is not</h2>
-          <p>These were not a single product. They were repeated deliveries on the same architecture.</p>
           <ul class="facts">
             <li>Drupal</li><li>PHP</li><li>MySQL</li><li>CSS</li><li>HTML</li><li>Varnish</li>
           </ul>
@@ -580,29 +551,6 @@
         </div>
       </article>
 
-      <article class="panel" id="eliza">
-        <figure class="stage">
-          <button type="button" data-lightbox aria-label="Enlarge diagram">
-            <img src="assets/eliza.svg" alt="Diagram of TypeScript commits into Eliza core and plugins, including CoinGecko" />
-          </button>
-          <figcaption>Core and plugins</figcaption>
-        </figure>
-        <div class="copy">
-          <h1>Eliza OS</h1>
-          <p class="lead">Contributions to someone else’s agent runtime. Not a system designed here. The work is TypeScript in the core and in the plugins.</p>
-          <h2>What was made</h2>
-          <ul class="points">
-            <li>TypeScript commits to the core, the part that runs an agent and loads plugins.</li>
-            <li>TypeScript commits to plugins. One of them is CoinGecko, so an agent can read a price without scraping a page.</li>
-          </ul>
-          <h2>How it is put together</h2>
-          <p>A plugin is a package the core loads. CoinGecko is that kind of package: the agent calls it, the plugin calls CoinGecko, the number comes back. The core stays the process. This page does not describe an Eliza deployment, because that was not the work.</p>
-          <ul class="facts">
-            <li>TypeScript</li><li>CoinGecko</li>
-          </ul>
-          <p class="links"><a target="_blank" rel="noopener noreferrer" href="https://elizaos.ai/">elizaos.ai</a></p>
-        </div>
-      </article>
     </main>
   </div>
 
